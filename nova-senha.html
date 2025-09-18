@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/login.css" type="text/css">
+    <link rel="stylesheet" href="css/esqueceu-senha.css" type="text/css">
+    <script src="/function." type="text/javascript"></script>
+    <title>Login</title>
+</head>
+<body>
+
+    <main>
+
+        
+
+        <section id="lado-login">
+
+        <header><img src="img/logo-temp.png" alt="logo-temp"></header>          
+
+            <div id="componentes">
+
+                <h1>Defina uma senha</h1>
+
+                <p id="text-inicio">Sua senha anterior foi redefinida. Defina uma nova senha para sua conta.</p>
+                <form id="login-form" action="#" method="POST">
+                <div class="form-group">
+                      <input type="password" name="password" class="text-input" placeholder="senha" id="senha" required>
+                      <label for="senha" class="label"> Senha </label>
+                      <span class="toggle-password" onclick="togglePassword('senha', 'icone-olho-senha')">
+                        <i id="icone-olho-senha" class="fa-solid fa-eye"></i>
+                      </span>
+                    </div>
+
+                    <div class="form-group">
+                      <input type="password" name="password" class="text-input" placeholder="senha" id="confirmar-senha" required>
+                      <label for="confirmar-senha" class="label"> Confirmar Senha </label>
+                      <span class="toggle-password" onclick="togglePassword('confirmar-senha', 'icone-olho-confirmar')">
+                        <i id="icone-olho-confirmar" class="fa-solid fa-eye"></i>
+                      </span>
+                    </div>
+
+                        <script>
+
+                                                   document.getElementById('login-form').addEventListener('submit', function(e) {
+                              e.preventDefault();
+                                                
+                              const senha1 = document.getElementById('senha');
+                              const senha2 = document.getElementById('confirmar-senha');
+                                                
+                              if (!senha1.value.trim()) {
+                                alert('Por favor, insira uma senha válida.');
+                                senha1.focus();
+                                return;
+                              }
+                          
+                              if (!senha2.value.trim()) {
+                                alert('Por favor, confirme sua senha.');
+                                senha2.focus();
+                                return;
+                              }
+                          
+                              if (senha1.value !== senha2.value) {
+                                alert('As senhas não são iguais.');
+                                senha2.focus();
+                                return;
+                              }
+                          
+                              // Se tudo OK, redireciona:
+                              window.location.href = 'login.html';
+                            });
+                            
+
+                        </script>
+
+                    
+                        <button type="submit" id="login-btn">Enviar</button>
+                    </form>
+
+        </section>
+
+        <section id="lado-imagem">
+
+            <img src="img/definir-senha-sem-fundo.png" alt="imagem">
+
+        </section>
+
+    </main>
+    
+</body>
+</html>

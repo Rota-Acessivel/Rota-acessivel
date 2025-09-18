@@ -66,16 +66,43 @@ body{
 }
 
 #nav_list ul {
-
-    list-style: none;
-    display: flex;
+    list-style: none; /* Remove os marcadores de lista */
+    display: flex; /* Alinha os itens lado a lado */
     align-items: center;
-    gap: 20px;
+    gap: 50px; /* Adiciona espaço entre os itens do menu */
     padding: 0;
     margin: 0;
-    gap: 50px;
-
 }
+
+#nav_list {
+    display: flex; /* Garante que a nav ocupe todo o espaço disponível e centralize o menu */
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+#nav_list ul li {
+    position: relative; /* Essencial para o posicionamento do sub-menu */
+}
+
+/* Garante que o sub-menu fique escondido inicialmente e apareça no hover */
+#sub_menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    /* Ajuste as cores e padding para combinar com o seu design */
+    background: #0d2642d5;
+    border: 5px solid #ddd;
+    list-style: none;
+    padding: 10px;
+    z-index: 1000;
+}
+
+#nav_list ul li:hover > ul {
+    display: block;
+}
+
 
 #nav_list img {
 
@@ -143,31 +170,46 @@ body{
 /* Garante que o submenu fique escondido inicialmente */
   #sub_menu {
     display: none;
-    position: absolute; /* fica solto abaixo do item pai */
-    color: #D9D9D9;
-    background: #0d2642d5;
-    border: 5px solid #ddd;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
     list-style: none;
     padding: 10px;
-    margin-top: 20px;
-    z-index: 1000;
-  }
+    margin: 0;
+    background: #0d2642d5;
+    border: 5px solid #ddd;
+    min-width: 150px;
+}
 
-  #sub_menu li {
+/* Exibe o submenu quando o mouse passa sobre o item de lista "Regiões" */
+#nav_list ul li:hover > ul {
+    display: block;
+}
+
+/* Resto do seu CSS para o submenu... */
+#sub_menu li {
     margin: 5px 0;
-  }
+}
 
-  #sub_menu a {
+#nav_list #sub_menu {
+    display: none !important;
+}
+
+#nav_list ul li:hover > #sub_menu {
+    display: block !important;
+}
+
+#sub_menu a {
     display: block;
     padding: 5px 10px;
     text-decoration: none;
     color: #D9D9D9;
-  }
+}
 
-  #sub_menu a:hover {
-    background:var(--destaque2);
-  }
-
+#sub_menu a:hover {
+    background: #3498DB;
+}
 
 @media screen and (max-width:768px){
   .cabecalho__lista, .cabecalho__botoes{
@@ -410,7 +452,7 @@ footer {
 }
 
         /*notebook*/
-@media screen and (min-width: 1500px) and (max-width: 2000px) {
+@media(max-width: 1465px) {
   #nav_bar {
     height: 12vh;
     font-size: 20px;
@@ -429,4 +471,22 @@ footer {
 .nav_botao {
     padding: 20px;
 }
+}
+
+@media screen and (max-width: 1373px) {
+    /* Esconde o menu de navegação por padrão */
+    #nav_list {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 12vh;
+        left: 0;
+        background-color: #0d2c49;
+    }
+
+    /* Exibe o menu quando a classe 'active' está presente */
+    #nav_list.active {
+        display: flex;
+    }
 }

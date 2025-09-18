@@ -1,0 +1,52 @@
+/* ... seu código para telas grandes ... */
+
+.hamburger {
+    display: none; /* Esconde o botão do hambúrguer em telas grandes */
+    /* ... outras propriedades ... */
+}
+
+/* Esta regra do .bar deve ficar fora da media query
+  para que o estilo seja aplicado em todas as telas.
+*/
+.bar {
+    height: 3px;
+    width: 100%;
+    background-color: #fff; /* Altere a cor se necessário */
+    border-radius: 2px;
+}
+
+/* ------------------- */
+/* Media Query para Telas Menores (até 1373px) */
+/* ------------------- */
+@media screen and (max-width: 1373px) {
+    #nav_list {
+        display: none;
+        /* ... outros estilos ... */
+    }
+
+    #nav_list.active {
+        display: flex;
+        /* ... outros estilos ... */
+    }
+
+    .hamburger {
+        display: flex; /* Exibe o botão do hambúrguer */
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 20px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 101;
+    }
+
+    .bar{
+        z-index: 1000;
+        background-color: #fff;
+        width: 40px;
+        height: 20px;
+
+    }
+}

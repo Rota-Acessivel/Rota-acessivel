@@ -1,0 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&display=swap');
+
+*{
+
+    box-sizing: border-box;
+    border: 0px;
+    padding: 0px;
+    margin: 0px;
+
+}
+
+main{
+
+    background-color: #fff;
+    height: auto;
+
+
+}
+
+#inicio{
+
+    margin-top: 5%;
+    margin-left: 10%;
+    margin-bottom: 10%;
+    background-color: white;
+}
+
+#inicio h1{
+
+    font-family: "Oswald";
+    font-size: 50px;
+
+}
+
+#inicio p{
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 24px;
+    width: 50%;
+
+}
+
+.apresentacao-parceiros{
+    
+    margin: auto;
+    margin-top: 5%;
+    text-align: center;
+
+}
+
+.apresentacao-parceiros h1{
+    
+    font-family: "Oswald";
+    font-size: 50px;
+
+}
+
+.apresentacao-parceiros .group-cards{
+
+    margin: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5%;
+    gap: 50px;
+    flex-wrap: wrap;
+    padding-left: 5%;
+}
+
+.apresentacao-parceiros .group-cards .card {
+  width: 220px;
+  height: 220px;
+  background-color: white;
+  border-radius: 20px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+#azul img{
+
+  width: 80%;
+  height: 80%;
+
+}
+
+/* Efeito geral */
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* Efeitos individuais com !important para garantir prioridade */
+#amarelo:hover {
+  background-color: yellow !important;
+}
+
+#azul:hover {
+  background-color: blue !important;
+}
+
+#verde:hover {
+  background-color: #27AE60 !important;
+}
+#apresentacao-parceiros .group-cards .card img{
+
+  width: 80%;       /* Faz a imagem ocupar toda a largura do card */
+  height: auto;      /* Mantém a proporção da imagem */
+  display: block;    /* Remove espaços indesejados abaixo da imagem */
+
+}
+
+.apresentacao-parceiros p{
+
+  
+    width: 55%;
+    color: #27AE60;
+    font-size: 30px;
+    font-family: 'Open Sans', sans-serif;
+    text-align: center;
+    margin: auto;
+    margin-top: 5%;
+
+}
+
+
+#sobre-airb{
+
+    margin: auto;
+    text-align: center;
+
+}
+
+#sobre-airb #card{
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 80%;
+    margin: auto;
+    margin-top: 5%;
+    box-shadow: 1px 1px 1px 1px; 
+    height: 734px;
+
+}
+
+
+#sobre-airb #card p {
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 40px;
+    width: 90%;
+    text-align: left;
+    margin-left: 0;
+
+}
+
+#sobre-airb #org{
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30%;
+
+}
+
+#sobre-airb #org .mini-card{
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+#sobre-airb #org .mini-card a{
+
+    text-decoration: none;
+    color: #061A31;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+
+}
+
+#parte{
+
+    background-image: url(../img/fundo-parte.png);
+    background-repeat: none;
+    background-size: cover;
+    background-position: center;
+    margin-top: 10%;
+    
+
+}
+
+#parte #cadeirante{
+
+  width: 80%;
+  height: 80%;
+
+}
+
+#parte #group-text{
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    margin: auto;
+    padding-top: 5%;
+    padding-bottom: 5%;
+
+}
+
+#parte #group-text h1{
+
+    font-family: "Oswald";
+    font-size: 50px;
+    color: #061A31;
+
+}
+
+#parte #group-text p {
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 24px;
+    color: #fff;
+    font-weight: 500;
+    margin-top: 2%;
+
+}
+
+#beneficios{
+
+    margin: auto;
+    text-align: center;
+
+}
+
+#beneficios .group-card{
+    margin-top: 5%;
+    gap: 50px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding-left: 5%;
+
+}
+
+
+.flip-card {
+  background-color: transparent;
+  width: 400px;
+  height: 400px;
+  perspective: 1000px; /* dá o efeito 3D */
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 40px;
+}
+
+.flip-card-back span{
+  font-weight: bold;
+}
+
+
+.flip-card-front.amarelo,
+.flip-card-back.amarelo{
+  background-color: #F2C989;
+  color: #B47716;
+}
+
+.flip-card-front.azul,
+.flip-card-back.azul{
+  background-color: #9AD3F9;
+  color: #061A31;
+}
+
+.flip-card-front.verde,
+.flip-card-back.verde{
+  background-color: #7AF0AC;
+  color: #00852F;
+}
+
+
+
+.flip-card-front {
+  background-color: #f0f0f0;
+  color: black;
+  flex-direction: column;
+}
+
+.flip-card-front img {
+  width: 80%;
+  height: 80%;
+  margin-bottom: 10px;
+}
+
+.flip-card-back {
+  background-color: #27AE60;
+  color: white;
+  transform: rotateY(180deg);
+}
+
+#beneficios h1{
+  margin-top: 5%;
+  font-family: "Oswald";
+    font-size: 50px;
+}
+
+
+@media(max-width: 940px) {
+  
+  .mini-card img{
+
+    width: 80%;
+    height: 80%;
+
+  } 
+
+}
+
+@media(max-width: 795px){
+
+  #cadeirante{
+    display: none;
+  }
+
+  #sobre-airb #card  p{
+    font-size: 30px;
+  }
+
+}
